@@ -1,27 +1,9 @@
-using System;
-
 namespace BackendNotesApp.Repositories;
 
-public interface IRepository
+public interface IRepository<T>
 {
-     public void Save(object T)
-    {
-        
-    }
-
-      public void Update(object T)
-    {
-        
-    }
-
-      public void Delete(int id)
-    {
-        
-    }
-
-      public void Get(int id)
-    {
-        
-    }
-
+    int Save(T item);
+    void Update(T item);
+    void Delete(int id);
+    T? Get(int id);
 }

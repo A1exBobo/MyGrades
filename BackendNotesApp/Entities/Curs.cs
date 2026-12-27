@@ -3,12 +3,11 @@ using BackendNotesApp;
 using BackendNotesApp.Repositories;
 public class Curs
 {
-    private CursRepo _cursRepo = new CursRepo();
-
+    public int MaterieId { get; set; }
     private int _ID;
     private bool _AreDistribuita;
 
-    public Curs()
-    {
-    }
+
+    public int ID { get => _ID; set => _ID = value; }
+    public bool AreDistribuita { get => _AreDistribuita; set => _AreDistribuita = value; }
 }

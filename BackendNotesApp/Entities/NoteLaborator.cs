@@ -1,13 +1,11 @@
-using System;
-using BackendNotesApp.Repositories;
+using System.Data.SQLite;
+using BackendNotesApp.Entities;
+using Dapper;
 
-namespace BackendNotesApp.Entities;
-
+namespace BackendNotesApp.Repositories;
 public class NoteLaborator
 {
-    private NoteLaboratorRepo _noteLaboratorRepo = new NoteLaboratorRepo();
-    private int _nota;
-    public NoteLaborator()
-    {
-    }
+    public int Id { get; set; }
+    public int LaboratorId { get; set; }
+    public float? Nota { get; set; }
 }

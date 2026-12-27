@@ -1,15 +1,9 @@
-using System;
-using BackendNotesApp.Repositories;
-
 namespace BackendNotesApp.Entities;
 
 public class Distribuita
 {
-    private DistribuitaRepo _distribuitaRepo = new DistribuitaRepo();
-
-    private int _nota;
-
-    private int _numarDistribuita;
-    
-
+    public int Id { get; set; }
+    public int CursId { get; set; }
+    public int NumarEvaluare { get; set; }
+    public float? Nota { get; set; }
 }

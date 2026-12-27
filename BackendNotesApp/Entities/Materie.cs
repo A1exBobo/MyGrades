@@ -1,15 +1,8 @@
-
-using BackendNotesApp.Repositories;
-
 public class Materie
 {
-    private MaterieRepo _materieRepo = new MaterieRepo();
-
-    //private string _nume;
-    private int _nrCredite;
-    private int _podereCurs;
-
-    public Materie()
-    {
-    }
+    public int Id { get; set; }
+    public string Nume { get; set; } = "";
+    public int NumarCredite { get; set; }
+    public int PondereCurs { get; set; }
+    public int SemestruId { get; set; }
 }

@@ -1,42 +1,40 @@
 CREATE TABLE Semestru(
-    ID int primary key,
-    Numar int CHECK (Numar > 0 AND Numar <= 2) not null
-);
-
-CREATE TABLE Curs(
-    ID int primary key,
-    AreDistribuita boolean not null
-);
-
-CREATE TABLE Laborator(
-    ID int,
-    NotaProiect float,
-    PondereProiect int not null,
-    NotaSeminar float,
-    PondereSeminar int not null
+    ID INTEGER PRIMARY KEY,
+    Numar INTEGER NOT NULL CHECK (Numar IN (1, 2))
 );
 
 CREATE TABLE Materie(
-    ID int,
-    Nume varchar(50) not null,
-    NumarCredite int not null,
-    PondereCurs int not null,
-    SemestruID int not null,
-    CursID int not null,
-    LaboratorID int
+    ID INTEGER PRIMARY KEY,
+    Nume TEXT NOT NULL,
+    NumarCredite INTEGER NOT NULL,
+    PondereCurs INTEGER NOT NULL,
+    SemestruID INTEGER NOT NULL REFERENCES Semestru(ID) ON DELETE CASCADE
+);
+
+CREATE TABLE Curs(
+    ID INTEGER PRIMARY KEY,
+    MaterieID INTEGER NOT NULL UNIQUE REFERENCES Materie(ID) ON DELETE CASCADE,
+    AreDistribuita BOOLEAN NOT NULL
+);
+
+CREATE TABLE Laborator(
+    ID INTEGER PRIMARY KEY,
+    MaterieID INTEGER NOT NULL UNIQUE REFERENCES Materie(ID) ON DELETE CASCADE,
+    NotaProiect REAL,
+    PondereProiect INTEGER NOT NULL,
+    NotaSeminar REAL,
+    PondereSeminar INTEGER NOT NULL
 );
 
 CREATE TABLE NotaLaborator(
-ID int,
-LaboratorID int not null,
-Nota float
+    ID INTEGER PRIMARY KEY,
+    LaboratorID INTEGER NOT NULL REFERENCES Laborator(ID) ON DELETE CASCADE,
+    Nota REAL
 );
 
 CREATE TABLE Distribuita(
-    ID int,
-    CursID int not null,
-    NumarEvaluare int not null,
-    Nota float
+    ID INTEGER PRIMARY KEY,
+    CursID INTEGER NOT NULL REFERENCES Curs(ID) ON DELETE CASCADE,
+    NumarEvaluare INTEGER NOT NULL,
+    Nota REAL
 );
-
-
