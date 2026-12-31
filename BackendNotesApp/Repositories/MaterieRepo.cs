@@ -39,4 +39,14 @@ public class MaterieRepo : IRepository<Materie>
         return c.QuerySingleOrDefault<Materie>(
             "SELECT * FROM Materie WHERE ID = @id", new { id });
     }
+
+    public List<Materie> GetBySemestru(int semestruId)
+    {
+        using var c = Open();
+        return c.Query<Materie>(
+            "SELECT * FROM Materie WHERE SemestruID = @semestruId",
+            new { semestruId }).ToList();
+    }
+
+    
 }

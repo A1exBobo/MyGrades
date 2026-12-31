@@ -39,4 +39,12 @@ public class NoteLaboratorRepo : IRepository<NoteLaborator>
         return c.QuerySingleOrDefault<NoteLaborator>(
             "SELECT * FROM NotaLaborator WHERE ID = @id", new { id });
     }
+
+    public List<NoteLaborator> GetByLaborator(int laboratorId)
+    {
+        using var c = Open();
+        return c.Query<NoteLaborator>(
+            "SELECT * FROM NotaLaborator WHERE LaboratorID = @laboratorId",
+            new { laboratorId }).ToList();
+    }
 }

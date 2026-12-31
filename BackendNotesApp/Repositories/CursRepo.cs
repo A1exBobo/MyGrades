@@ -38,4 +38,11 @@ public class CursRepo : IRepository<Curs>
         return c.QuerySingleOrDefault<Curs>(
             "SELECT * FROM Curs WHERE ID = @id", new { id });
     }
+
+    public Curs? GetByMaterie(int materieId)
+    {
+        using var c = Open();
+        return c.QuerySingleOrDefault<Curs>(
+            "SELECT * FROM Curs WHERE MaterieID = @materieId", new { materieId });
+    }
 }
