@@ -1,4 +1,4 @@
-namespace BackendNotesApp.Repositories;
+namespace MyGrades.Repositories;
 
 public interface IRepository<T>
 {

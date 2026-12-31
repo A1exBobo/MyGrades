@@ -1,14 +1,14 @@
 using System.Data.SQLite;
 using Dapper;
+using MyGrades.Entities;
+using MyGrades.HelperClasses;
 
-namespace BackendNotesApp.Repositories;
+namespace MyGrades.Repositories;
 
 public class NoteLaboratorRepo : IRepository<NoteLaborator>
 {
-    private const string Cs =
-        "Data Source=MyDatabase.sqlite;Version=3;Foreign Keys=True;";
-
-    private static SQLiteConnection Open() => new(Cs);
+    private static SQLiteConnection Open() =>
+        new(DatabaseConfig.ConnectionString);
 
     public int Save(NoteLaborator notaLab)
     {

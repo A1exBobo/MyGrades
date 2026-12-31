@@ -1,6 +1,5 @@
-using System.Data.Common;
-using BackendNotesApp;
-using BackendNotesApp.Repositories;
+namespace MyGrades.Entities;
+
 public class Curs
 {
     public int MaterieId { get; set; }

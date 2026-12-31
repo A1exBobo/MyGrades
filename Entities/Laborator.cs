@@ -1,3 +1,5 @@
+namespace MyGrades.Entities;
+
 public class Laborator
 {
     public int Id { get; set; }

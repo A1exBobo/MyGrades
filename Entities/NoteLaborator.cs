@@ -1,8 +1,5 @@
-using System.Data.SQLite;
-using BackendNotesApp.Entities;
-using Dapper;
+namespace MyGrades.Entities;
 
-namespace BackendNotesApp.Repositories;
 public class NoteLaborator
 {
     public int Id { get; set; }

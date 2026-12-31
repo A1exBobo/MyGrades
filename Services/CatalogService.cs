@@ -1,5 +1,7 @@
-using BackendNotesApp.Entities;
-using BackendNotesApp.Repositories;
+using MyGrades.Entities;
+using MyGrades.Repositories;
+
+namespace MyGrades.Services;
 
 public class CatalogService            //o sa il folosesc in Program.cs
 {

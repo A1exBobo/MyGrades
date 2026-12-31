@@ -1,15 +1,14 @@
 using System.Data.SQLite;
-using BackendNotesApp.Entities;
 using Dapper;
+using MyGrades.Entities;
+using MyGrades.HelperClasses;
 
-namespace BackendNotesApp.Repositories;
+namespace MyGrades.Repositories;
 
 public class DistribuitaRepo : IRepository<Distribuita>
 {
-    private const string Cs =
-        "Data Source=MyDatabase.sqlite;Version=3;Foreign Keys=True;";
-
-    private static SQLiteConnection Open() => new(Cs);
+    private static SQLiteConnection Open() =>
+        new(DatabaseConfig.ConnectionString);
 
     public int Save(Distribuita d)
     {

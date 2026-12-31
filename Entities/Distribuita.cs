@@ -1,4 +1,4 @@
-namespace BackendNotesApp.Entities;
+namespace MyGrades.Entities;
 
 public class Distribuita
 {

@@ -1,0 +1,60 @@
+
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:MyGrades.ViewModels"
+    xmlns:entities="using:MyGrades.Entities"
+    x:DataType="vm:AddMaterieViewModel">
+
+    <StackPanel
+        Spacing="15"
+        Margin="30"
+        MaxWidth="450">
+
+        <TextBlock
+            Text="Adaugă materie"
+            FontSize="26"
+            FontWeight="Bold"/>
+
+        <TextBlock Text="Numele materiei"/>
+
+        <TextBox
+            Text="{Binding Nume}"
+            Watermark="Introdu numele materiei"/>
+
+        <TextBlock Text="Număr credite"/>
+
+        <TextBox
+            Text="{Binding NumarCredite}"
+            Watermark="Introdu numărul de credite"/>
+
+        <TextBlock Text="Pondere curs (%)"/>
+
+        <TextBox
+            Text="{Binding PondereCurs}"
+            Watermark="Introdu ponderea cursului"/>
+
+        <TextBlock Text="Semestru"/>
+
+        <ComboBox
+            ItemsSource="{Binding Semestre}"
+            SelectedItem="{Binding SelectedSemestru}"
+            PlaceholderText="Selectează semestrul">
+
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="entities:Semestru">
+                    <TextBlock Text="{Binding Numar}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+
+        </ComboBox>
+
+        <Button
+            Content="Adaugă materia"
+            Command="{Binding AddMaterieCommand}"
+            HorizontalAlignment="Stretch"/>
+
+    </StackPanel>
+
+</UserControl>
+

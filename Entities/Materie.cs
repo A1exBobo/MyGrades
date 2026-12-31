@@ -1,3 +1,5 @@
+namespace MyGrades.Entities;
+
 public class Materie
 {
     public int Id { get; set; }
