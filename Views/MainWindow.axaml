@@ -3,10 +3,14 @@
         xmlns:vm="using:MyGrades.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
         x:Class="MyGrades.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
+        MinWidth="720"
+        MinHeight="500"
+        Width="900"
+        Height="600"
         Title="MyGrades">
 
     <Design.DataContext>
@@ -15,6 +19,29 @@
         <vm:MainWindowViewModel/>
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Grid>
+        <StackPanel IsVisible="{Binding IsHomePage}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="18"
+                    MaxWidth="520">
+            <TextBlock Text="MyGrades"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Gestionează materiile și notele tale într-un singur loc."
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       Opacity="0.75" />
+            <Button Content="＋  Adaugă o materie nouă"
+                    Command="{Binding NavigateToAddMaterieCommand}"
+                    HorizontalAlignment="Center"
+                    Padding="22,12"
+                    FontSize="16" />
+        </StackPanel>
+
+        <ContentControl Content="{Binding CurrentPage}"
+                        IsVisible="{Binding IsContentPage}" />
+    </Grid>
 
 </Window>

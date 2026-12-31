@@ -4,57 +4,64 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:MyGrades.ViewModels"
     xmlns:entities="using:MyGrades.Entities"
+    x:Class="MyGrades.Views.AddMaterieView"
     x:DataType="vm:AddMaterieViewModel">
 
-    <StackPanel
-        Spacing="15"
-        Margin="30"
-        MaxWidth="450">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="32">
+                <Border Padding="32"
+                    CornerRadius="16"
+                    Background="#b9c6e0"
+                    MaxWidth="520">
+                <StackPanel Spacing="14">
+                    <Button Content="← Înapoi"
+                            Command="{Binding CancelCommand}"
+                            HorizontalAlignment="Left"
+                            Classes="flat" />
 
-        <TextBlock
-            Text="Adaugă materie"
-            FontSize="26"
-            FontWeight="Bold"/>
+                    <TextBlock Text="Adaugă o materie nouă"
+                               FontSize="28"
+                               FontWeight="Bold" />
+                    <TextBlock Text="Completează detaliile materiei."
+                               Opacity="0.75"
+                               Margin="0,0,0,8" />
 
-        <TextBlock Text="Numele materiei"/>
+                    <TextBlock Text="Numele materiei" />
+                    <TextBox Text="{Binding Nume, UpdateSourceTrigger=PropertyChanged}"
+                             Watermark="Ex.: Programare" />
 
-        <TextBox
-            Text="{Binding Nume}"
-            Watermark="Introdu numele materiei"/>
+                    <TextBlock Text="Număr de credite" />
+                    <TextBox Text="{Binding NumarCredite, UpdateSourceTrigger=PropertyChanged}"
+                             Watermark="Ex.: 5" />
 
-        <TextBlock Text="Număr credite"/>
+                    <TextBlock Text="Pondere curs (%)" />
+                    <TextBox Text="{Binding PondereCurs, UpdateSourceTrigger=PropertyChanged}"
+                             Watermark="0–100" />
 
-        <TextBox
-            Text="{Binding NumarCredite}"
-            Watermark="Introdu numărul de credite"/>
+                    <TextBlock Text="Semestru" />
+                    <ComboBox ItemsSource="{Binding Semestre}"
+                              SelectedItem="{Binding SelectedSemestru}"
+                              PlaceholderText="Selectează semestrul">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="entities:Semestru">
+                                <TextBlock Text="{Binding Numar, StringFormat='Semestrul {0}'}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
 
-        <TextBlock Text="Pondere curs (%)"/>
+                    <TextBlock Text="{Binding StatusMessage}"
+                               TextWrapping="Wrap"
+                               Foreground="OrangeRed" />
 
-        <TextBox
-            Text="{Binding PondereCurs}"
-            Watermark="Introdu ponderea cursului"/>
-
-        <TextBlock Text="Semestru"/>
-
-        <ComboBox
-            ItemsSource="{Binding Semestre}"
-            SelectedItem="{Binding SelectedSemestru}"
-            PlaceholderText="Selectează semestrul">
-
-            <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="entities:Semestru">
-                    <TextBlock Text="{Binding Numar}"/>
-                </DataTemplate>
-            </ComboBox.ItemTemplate>
-
-        </ComboBox>
-
-        <Button
-            Content="Adaugă materia"
-            Command="{Binding AddMaterieCommand}"
-            HorizontalAlignment="Stretch"/>
-
-    </StackPanel>
+                    <Button Content="Salvează materia"
+                            Command="{Binding AddMaterieCommand}"
+                            HorizontalAlignment="Stretch"
+                            Padding="12"
+                            Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
 
 </UserControl>
 

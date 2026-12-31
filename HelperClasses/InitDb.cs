@@ -18,24 +18,39 @@ public class InitializeDatabase
     {
         Directory.CreateDirectory(DataDirectory);
 
-        if (File.Exists(DbFile))
-            return;
+        if (!File.Exists(DbFile))
+        {
+            var sqlPath = Path.Combine(AppContext.BaseDirectory, "Init.sql");
 
-        var sqlPath = Path.Combine(
-            AppContext.BaseDirectory,
-            "Init.sql");
+            if (!File.Exists(sqlPath))
+                throw new FileNotFoundException(
+                    "Fișierul Init.sql nu a fost găsit.",
+                    sqlPath);
 
-        if (!File.Exists(sqlPath))
-            throw new FileNotFoundException(
-                "Fișierul Init.sql nu a fost găsit.",
-                sqlPath);
+            using var connection = new SQLiteConnection(ConnectionString);
+            connection.Open();
 
-        var sql = File.ReadAllText(sqlPath);
+            using var command = new SQLiteCommand(File.ReadAllText(sqlPath), connection);
+            command.ExecuteNonQuery();
+        }
 
+        EnsureSemestersExist();
+    }
+
+    private static void EnsureSemestersExist()
+    {
         using var connection = new SQLiteConnection(ConnectionString);
         connection.Open();
 
-        using var command = new SQLiteCommand(sql, connection);
-        command.ExecuteNonQuery();
+        foreach (var semesterNumber in new[] { 1, 2 })
+        {
+            using var command = new SQLiteCommand(
+                "INSERT INTO Semestru (Numar) " +
+                "SELECT @Numar WHERE NOT EXISTS " +
+                "(SELECT 1 FROM Semestru WHERE Numar = @Numar);",
+                connection);
+            command.Parameters.AddWithValue("@Numar", semesterNumber);
+            command.ExecuteNonQuery();
+        }
     }
 }

@@ -35,4 +35,10 @@ public class SemestruRepo : IRepository<Semestru>
         return c.QuerySingleOrDefault<Semestru>(
             "SELECT * FROM Semestru WHERE ID = @id", new { id });
     }
+
+    public List<Semestru> GetAll()
+    {
+        using var c = Open();
+        return c.Query<Semestru>("SELECT * FROM Semestru ORDER BY Numar").ToList();
+    }
 }
