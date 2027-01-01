@@ -10,6 +10,59 @@ public class MaterieRepo : IRepository<Materie>
     private static SQLiteConnection Open() =>
         new(DatabaseConfig.ConnectionString);
 
+    public int SaveWithComponents(Materie materie, Curs curs, Laborator? laborator)
+    {
+        using var c = Open();
+        c.Open();
+        using var transaction = c.BeginTransaction();
+
+        try
+        {
+            int materieId = c.ExecuteScalar<int>(
+                "INSERT INTO Materie (Nume, NumarCredite, PondereCurs, SemestruID) " +
+                "VALUES (@Nume, @NumarCredite, @PondereCurs, @SemestruId); " +
+                "SELECT last_insert_rowid();",
+                materie,
+                transaction);
+
+            curs.ID = materieId;
+            curs.MaterieId = materieId;
+
+            c.Execute(
+                "INSERT INTO Curs (ID, MaterieID, AreDistribuita) " +
+                "VALUES (@Id, @Id, @AreDistribuita);",
+                new { Id = materieId, curs.AreDistribuita },
+                transaction);
+
+            if (laborator is not null)
+            {
+                laborator.Id = materieId;
+                laborator.MaterieId = materieId;
+
+                c.Execute(
+                    "INSERT INTO Laborator (ID, MaterieID, NotaProiect, PondereProiect, NotaSeminar, PondereSeminar) " +
+                    "VALUES (@Id, @Id, @NotaProiect, @PondereProiect, @NotaSeminar, @PondereSeminar);",
+                    new
+                    {
+                        Id = materieId,
+                        laborator.NotaProiect,
+                        laborator.PondereProiect,
+                        laborator.NotaSeminar,
+                        laborator.PondereSeminar
+                    },
+                    transaction);
+            }
+
+            transaction.Commit();
+            return materieId;
+        }
+        catch
+        {
+            transaction.Rollback();
+            throw;
+        }
+    }
+
     public int Save(Materie m)
     {
         using var c = Open();

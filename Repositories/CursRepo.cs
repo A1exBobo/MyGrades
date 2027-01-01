@@ -13,10 +13,11 @@ public class CursRepo : IRepository<Curs>
     public int Save(Curs curs)
     {
         using var c = Open();
-        return c.ExecuteScalar<int>(
-            "INSERT INTO Curs (MaterieID, AreDistribuita) " +
-            "VALUES (@MaterieId, @AreDistribuita); " +
-            "SELECT last_insert_rowid();", curs);
+        curs.ID = curs.MaterieId;
+        c.Execute(
+            "INSERT INTO Curs (ID, MaterieID, AreDistribuita) " +
+            "VALUES (@MaterieId, @MaterieId, @AreDistribuita);", curs);
+        return curs.MaterieId;
     }
 
     public void Update(Curs curs)

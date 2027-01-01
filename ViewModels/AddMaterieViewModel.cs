@@ -29,6 +29,27 @@ public partial class AddMaterieViewModel : ViewModelBase
     private string pondereCurs = "";
 
     [ObservableProperty]
+    private bool configureazaCurs;
+
+    [ObservableProperty]
+    private bool areDistribuita;
+
+    [ObservableProperty]
+    private bool configureazaLaborator;
+
+    [ObservableProperty]
+    private bool areProiect;
+
+    [ObservableProperty]
+    private string pondereProiect = "";
+
+    [ObservableProperty]
+    private bool areSeminar;
+
+    [ObservableProperty]
+    private string pondereSeminar = "";
+
+    [ObservableProperty]
     private ObservableCollection<Semestru> semestre = new();
 
     [ObservableProperty]
@@ -36,6 +57,14 @@ public partial class AddMaterieViewModel : ViewModelBase
 
     [ObservableProperty]
     private string statusMessage = "";
+
+
+    [RelayCommand]
+    private void ToggleConfigCurs() => ConfigureazaCurs = !ConfigureazaCurs;
+
+    [RelayCommand]
+    private void ToggleConfigLaborator() => ConfigureazaLaborator = !ConfigureazaLaborator;
+
 
     [RelayCommand]
     private void AddMaterie()
@@ -76,6 +105,32 @@ public partial class AddMaterieViewModel : ViewModelBase
             return;
         }
 
+        int pondereProiectValue = 0;
+        if (ConfigureazaLaborator && AreProiect)
+        {
+            if (!int.TryParse(PondereProiect, out pondereProiectValue) || pondereProiectValue is < 1 or > 100)
+            {
+                StatusMessage = "Ponderea proiectului trebuie să fie un număr între 1 și 100%.";
+                return;
+            }
+        }
+
+        int pondereSeminarValue = 0;
+        if (ConfigureazaLaborator && AreSeminar)
+        {
+            if (!int.TryParse(PondereSeminar, out pondereSeminarValue) || pondereSeminarValue is < 1 or > 100)
+            {
+                StatusMessage = "Ponderea seminarului trebuie să fie un număr între 1 și 100%.";
+                return;
+            }
+        }
+
+        if (pondereProiectValue + pondereSeminarValue > 100)
+        {
+            StatusMessage = "Ponderea proiectului și a seminarului nu poate depăși 100%.";
+            return;
+        }
+
         Materie materie = new()
         {
             Nume = Nume,
@@ -86,11 +141,27 @@ public partial class AddMaterieViewModel : ViewModelBase
 
         try
         {
-            materie.Id = _materieRepo.Save(materie);
-            StatusMessage = "Materia a fost adăugată.";
+            var curs = new Curs { AreDistribuita = AreDistribuita };
+            Laborator? laborator = ConfigureazaLaborator
+                ? new Laborator
+                {
+                    PondereProiect = AreProiect ? pondereProiectValue : 0,
+                    PondereSeminar = AreSeminar ? pondereSeminarValue : 0
+                }
+                : null;
+
+            materie.Id = _materieRepo.SaveWithComponents(materie, curs, laborator);
+            StatusMessage = "Materia, cursul și configurarea laboratorului au fost salvate.";
             Nume = "";
             NumarCredite = "";
             PondereCurs = "";
+            ConfigureazaCurs = false;
+            AreDistribuita = false;
+            ConfigureazaLaborator = false;
+            AreProiect = false;
+            PondereProiect = "";
+            AreSeminar = false;
+            PondereSeminar = "";
             SelectedSemestru = null;
         }
         catch (Exception ex)

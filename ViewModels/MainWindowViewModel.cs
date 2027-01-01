@@ -25,5 +25,8 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private void NavigateToAddMaterie() => CurrentPage = new AddMaterieViewModel(GoHome);
 
+
+
     private void GoHome() => CurrentPage = null;
 }
+

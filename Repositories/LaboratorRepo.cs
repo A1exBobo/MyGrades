@@ -13,10 +13,11 @@ public class LaboratorRepo : IRepository<Laborator>
     public int Save(Laborator laborator)
     {
         using var c = Open();
-        return c.ExecuteScalar<int>(
-            "INSERT INTO Laborator (MaterieID,NotaProiect,PondereProiect,NotaSeminar,PondereSeminar) " +
-            "VALUES (@MaterieID,@NotaProiect,@PondereProiect,@NotaSeminar,@PondereSeminar); " +
-            "SELECT last_insert_rowid();", laborator);
+        c.Execute(
+            "INSERT INTO Laborator (ID, MaterieID, NotaProiect, PondereProiect, NotaSeminar, PondereSeminar) " +
+            "VALUES (@MaterieId, @MaterieId, @NotaProiect, @PondereProiect, @NotaSeminar, @PondereSeminar);",
+            laborator);
+        return laborator.MaterieId;
     }
 
     public void Update(Laborator laborator)

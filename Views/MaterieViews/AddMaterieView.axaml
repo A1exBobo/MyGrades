@@ -11,7 +11,7 @@
         <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="32">
                 <Border Padding="32"
                     CornerRadius="16"
-                    Background="#b9c6e0"
+                    Background="#859bc7"
                     MaxWidth="520">
                 <StackPanel Spacing="14">
                     <Button Content="← Înapoi"
@@ -52,12 +52,52 @@
                     <TextBlock Text="{Binding StatusMessage}"
                                TextWrapping="Wrap"
                                Foreground="OrangeRed" />
+                               
+                        <Button Content="Configurează cursul"
+                            Command="{Binding ToggleConfigCursCommand}"
+                            HorizontalAlignment="Stretch"
+                            Classes="flat" />
+                        <StackPanel IsVisible="{Binding ConfigureazaCurs}" Spacing="8" Margin="12,0">
+                        <TextBlock Text="Evaluare distribuită" FontWeight="SemiBold" />
+                        <CheckBox Content="Cursul are evaluări distribuite"
+                              IsChecked="{Binding AreDistribuita}" />
+                        <TextBlock Text="Dacă este bifat, se pot introduce ulterior notele evaluărilor distribuite."
+                               TextWrapping="Wrap" Opacity="0.75" />
+                        </StackPanel>
+
+                        <Button Content="Configurează laboratorul"
+                            Command="{Binding ToggleConfigLaboratorCommand}"
+                            HorizontalAlignment="Stretch"
+                            Classes="flat" />
+                        <StackPanel IsVisible="{Binding ConfigureazaLaborator}" Spacing="8" Margin="12,0">
+                        <TextBlock Text="Proiect de laborator" FontWeight="SemiBold" />
+                        <CheckBox Content="Laboratorul are proiect"
+                              IsChecked="{Binding AreProiect}" />
+                        <StackPanel IsVisible="{Binding AreProiect}" Spacing="6">
+                            <TextBlock Text="Pondere proiect (%)" />
+                            <TextBox Text="{Binding PondereProiect, UpdateSourceTrigger=PropertyChanged}"
+                                 Watermark="1–100" />
+                        </StackPanel>
+                        <TextBlock Text="Seminar de laborator" FontWeight="SemiBold" />
+                        <CheckBox Content="Laboratorul are seminar"
+                                  IsChecked="{Binding AreSeminar}" />
+                        <StackPanel IsVisible="{Binding AreSeminar}" Spacing="6">
+                            <TextBlock Text="Pondere seminar (%)" />
+                            <TextBox Text="{Binding PondereSeminar, UpdateSourceTrigger=PropertyChanged}"
+                                     Watermark="1–100" />
+                        </StackPanel>
+                        <TextBlock Text="Ponderile proiectului și seminarului nu pot depăși împreună 100%. Procentul rămas revine notelor de laborator."
+                                   TextWrapping="Wrap" Opacity="0.75" />
+                        </StackPanel>
+
 
                     <Button Content="Salvează materia"
                             Command="{Binding AddMaterieCommand}"
                             HorizontalAlignment="Stretch"
                             Padding="12"
                             Margin="0,8,0,0" />
+
+                    
                 </StackPanel>
             </Border>
         </Grid>
