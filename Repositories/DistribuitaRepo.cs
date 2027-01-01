@@ -36,7 +36,7 @@ public class DistribuitaRepo : IRepository<Distribuita>
     public Distribuita? Get(int id)
     {
         using var c = Open();
-        return c.QuerySingleOrDefault<Distribuita>(
+        return c.QueryFirstOrDefault<Distribuita>(
             "SELECT * FROM Distribuita WHERE ID = @id", new { id });
     }
 
@@ -46,5 +46,13 @@ public class DistribuitaRepo : IRepository<Distribuita>
         return c.Query<Distribuita>(
             "SELECT * FROM Distribuita WHERE CursID = @cursId",
             new { cursId }).ToList();
+    }
+
+    public Distribuita? GetByCursAndNumarEvaluare(int cursId, int numarEvaluare)
+    {
+        using var c = Open();
+        return c.QuerySingleOrDefault<Distribuita>(
+            "SELECT * FROM Distribuita WHERE CursID = @cursId AND NumarEvaluare = @numarEvaluare",
+            new { cursId, numarEvaluare });
     }
 }

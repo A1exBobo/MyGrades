@@ -38,6 +38,11 @@
                     HorizontalAlignment="Center"
                     Padding="22,12"
                     FontSize="16" />
+            <Button Content="＋  Adaugă note"
+                    Command="{Binding NavigateToAdaugaNoteCommand}"
+                    HorizontalAlignment="Center"
+                    Padding="22,12"
+                    FontSize="16" />
         </StackPanel>
 
         <ContentControl Content="{Binding CurrentPage}"

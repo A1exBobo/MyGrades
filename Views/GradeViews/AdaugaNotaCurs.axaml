@@ -1,0 +1,73 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:MyGrades.ViewModels"
+    x:Class="MyGrades.Views.AdaugaNotaCursView"
+    x:DataType="vm:AdaugaNotaCursViewModel">
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="32">
+                <Border Padding="32"
+                        CornerRadius="16"
+                        Background="#859bc7"
+                        MaxWidth="520">
+                    <StackPanel Spacing="14">
+                        <Button Content="← Înapoi la alegerea tipului de notă"
+                                Command="{Binding GoBackCommand}"
+                                HorizontalAlignment="Left"
+                                Classes="flat" />
+                        <TextBlock Text="{Binding TitluNota}"
+                                   FontSize="28"
+                                   FontWeight="Bold" />
+                        <TextBlock Text="{Binding Materie.Nume, StringFormat='Materia: {0}'}"
+                                   Opacity="0.75" />
+
+                        <StackPanel IsVisible="{Binding AreDistribuita}" Spacing="8">
+                            <TextBlock Text="Distribuită" />
+                            <ComboBox ItemsSource="{Binding NumereDistribuite}"
+                                      SelectedItem="{Binding SelectedNumarDistribuita}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding EtichetaNota}" />
+                        <TextBox Text="{Binding Nota, UpdateSourceTrigger=PropertyChanged}"
+                                 Watermark="1–10" />
+                        <TextBlock Text="{Binding StatusMessage}"
+                                   TextWrapping="Wrap"
+                                   Foreground="OrangeRed" />
+                        <Button Content="Salvează nota"
+                                Command="{Binding SaveNoteCommand}"
+                                HorizontalAlignment="Stretch"
+                                Padding="12" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <Border IsVisible="{Binding OverwriteConfirmationVisible}"
+                Background="#99000000"
+                Padding="24">
+            <Border HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MaxWidth="420"
+                    Padding="24"
+                    CornerRadius="12"
+                    Background="#859bc7">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Confirmă suprascrierea"
+                               FontSize="22"
+                               FontWeight="Bold" />
+                    <TextBlock Text="{Binding OverwriteConfirmationMessage}"
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="10">
+                        <Button Content="Anulează"
+                                Command="{Binding CancelOverwriteCommand}" />
+                        <Button Content="Suprascrie"
+                                Command="{Binding ConfirmOverwriteCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

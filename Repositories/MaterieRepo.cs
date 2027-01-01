@@ -101,5 +101,11 @@ public class MaterieRepo : IRepository<Materie>
             new { semestruId }).ToList();
     }
 
+    public List<Materie> GetAll()
+    {
+        using var c = Open();
+        return c.Query<Materie>("SELECT * FROM Materie ORDER BY Nume COLLATE NOCASE").ToList();
+    }
+
     
 }

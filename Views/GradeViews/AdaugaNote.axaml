@@ -1,0 +1,56 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:MyGrades.ViewModels"
+    xmlns:entities="using:MyGrades.Entities"
+    x:Class="MyGrades.Views.AdaugaNoteView"
+    x:DataType="vm:AdaugaNoteViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="32">
+            <Border Padding="32"
+                    CornerRadius="16"
+                    Background="#859bc7"
+                    MaxWidth="520">
+                <StackPanel Spacing="14">
+                    <Button Content="← Înapoi"
+                            Command="{Binding CancelCommand}"
+                            HorizontalAlignment="Left"
+                            Classes="flat" />
+
+                    <TextBlock Text="Adaugă note"
+                               FontSize="28"
+                               FontWeight="Bold" />
+                    <TextBlock Text="Alege materia și tipul de notă pe care dorești să îl adaugi."
+                               TextWrapping="Wrap"
+                               Opacity="0.75"
+                               Margin="0,0,0,8" />
+
+                    <TextBlock Text="Materie" />
+                    <ComboBox ItemsSource="{Binding Materii}"
+                              SelectedItem="{Binding SelectedMaterie}"
+                              PlaceholderText="Selectează materia">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="entities:Materie">
+                                <TextBlock Text="{Binding Nume}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="{Binding StatusMessage}"
+                               TextWrapping="Wrap"
+                               Foreground="OrangeRed" />
+
+                    <Button Content="Adaugă notă la curs"
+                            Command="{Binding AddCourseNoteCommand}"
+                            HorizontalAlignment="Stretch"
+                            Padding="12" />
+                    <Button Content="Adaugă notă la Laborator(Neimplementat)"
+                            Command="{Binding CancelCommand}"
+                            HorizontalAlignment="Stretch"
+                            Padding="12" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

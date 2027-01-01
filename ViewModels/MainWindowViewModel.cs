@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Input;
+using MyGrades.Entities;
 
 namespace MyGrades.ViewModels;
 
@@ -24,6 +25,14 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [RelayCommand]
     private void NavigateToAddMaterie() => CurrentPage = new AddMaterieViewModel(GoHome);
+
+    [RelayCommand]
+    private void NavigateToAdaugaNote() => CurrentPage = new AdaugaNoteViewModel(
+        GoHome,
+        GoToCourseNote);
+
+    private void GoToCourseNote(Materie materie) =>
+        CurrentPage = new AdaugaNotaCursViewModel(materie, NavigateToAdaugaNote);
 
 
 
